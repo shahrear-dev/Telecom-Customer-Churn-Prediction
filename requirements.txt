@@ -1,0 +1,10 @@
+# Planned dependencies. Pin tested versions before model handoff.
+numpy
+pandas
+matplotlib
+seaborn
+jupyterlab
+scikit-learn
+joblib
+streamlit
+pytest
