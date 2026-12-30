@@ -13,7 +13,7 @@ py -3.12 -m venv .venv
 
 Open the notebook, select the kernel in `.venv`, choose **Run All**, then privately enter the four-digit assignment seed. Keep the leading zero. The code converts it to an integer. Reuse the team's seed to match the report. Other seeds change the results, so update the interpretation and checks if you change it.
 
-The first run downloads the exact IBM CSV into `dataset/`. For an offline run, place the unmodified file there first. A checksum mismatch stops execution. The first model and its metadata go into `models/`. Reruns save into a new directory under `models/` to preserve earlier work. Check which file you are using.
+The first run downloads the exact IBM CSV into `dataset/`. For an offline run, place the unmodified file there first. A checksum mismatch stops execution. The repository includes the selected pipeline. Notebook runs save the new model and metadata in a separate subdirectory under `models/` when the original is present. Check which file you are using.
 
 ## Source and preparation
 
@@ -39,7 +39,7 @@ The frozen pipeline scored **72.68% accuracy, 49.03% precision, 74.06% recall, 5
 
 ## Interface for app development
 
-Use Python 3.12 and the same inference package versions as [requirements-ml.txt](../requirements-ml.txt). Obtain the reviewed artifact privately. Put it at `models/best_model.pkl` in your local clone. Never load an untrusted pickle. The trained model bundles encoding, scaling, Logistic Regression and the cutoff.
+Use Python 3.12 and the same inference package versions as [requirements-ml.txt](../requirements-ml.txt). The [trained pipeline](../models/best_model.pkl) comes with this branch. After the ML pull request is merged, merge `origin/main` into `app-development` to bring in the model and inference helper together. Never load an untrusted pickle. The trained model bundles encoding, scaling, Logistic Regression and the cutoff.
 
 | Field | Input | Accepted values |
 | --- | --- | --- |
@@ -70,11 +70,11 @@ The contact cutoff separates Low and Medium. The 60% High boundary and offers ar
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-The artifact test skips when the file is absent. A newly trained file can differ at the byte level. Verify provenance, environment and predictions before reviewing a new checksum. Never bypass the integrity check.
+All five tests should run. A skipped scenario test means the model is missing. A newly trained file can differ at the byte level. Verify provenance, environment and predictions before reviewing a new checksum. Never bypass the integrity check.
 
 ## Submission checklist
 
 1. Confirm the ML pull request and merge after peer approval. Keep both branches.
 2. Update app-development from main. Build the calculator, handle invalid input, test the three cases and review the discount policy.
-3. The project currently ignores model binaries. For the PDF's GitHub deployment workflow, agree on a reviewed way to provide the trusted model to the host. Keep the raw CSV and private metadata out of Git. A clean clone alone cannot serve predictions.
+3. Use the tracked `models/best_model.pkl` and the checksum above for the calculator. Keep other training runs, the raw CSV and private metadata out of Git.
 4. Deploy the reviewed app and verify the public link in a signed-out browser. Record the URL and the results of all three live cases. Finalize the one-page memo in the notebook with the actual app behavior.

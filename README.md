@@ -30,11 +30,11 @@ The IBM Telco Customer Churn sample has 7,043 rows and 21 columns. The model est
 | --- | --- |
 | `dataset/` | Local source and processed data, excluded from Git |
 | `notebooks/` | Reproducible analysis and model comparisons |
-| `models/` | Local model artifacts, including the planned `best_model.pkl` |
+| `models/` | [Trained pipeline](models/best_model.pkl) and ignored local training runs |
 | `app/` | Streamlit interface and inference integration |
 | `reports/` | Reviewed aggregate metrics, figures and assignment report |
 
-Each directory starts with an empty `.gitkeep`. Agree on a trusted artifact delivery method before deployment. Record the selected pipeline's checksum, dependencies, input schema and class order alongside the results.
+The trained pipeline is included in this branch. After installing the ML dependencies, run `python -m unittest discover -s tests -v` to verify the checksum and three example predictions. No separate model download or training is required.
 
 ## Eight development stages
 
