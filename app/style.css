@@ -1,0 +1,44 @@
+.stMainBlockContainer {max-width: 1110px; padding: 3.8rem 2rem 3rem;}
+.brand, .signal, .score, .offer, .bands > div {display: flex; align-items: center;}
+.brand {gap: .65rem; color: #006e66; font: 700 .78rem/1.3 sans-serif; letter-spacing: .13em; text-transform: uppercase;}
+.signal {align-items: end; gap: 3px; background: #006e66; border-radius: 10px; padding: 8px 9px;}
+.signal i {width: 3px; height: 6px; background: white; border-radius: 2px;}
+.signal i:nth-child(2) {height: 10px;}
+.signal i:nth-child(3) {height: 14px;}
+.signal i:last-child {height: 18px;}
+h1.page-title {font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; padding: .8rem 0 .3rem; margin: 0;}
+p.intro, p.guide, .action p {color: #465f73; margin: 0; line-height: 1.5;}
+p.intro {font-size: 1.08rem; margin-bottom: .65rem;}
+.st-key-details, .st-key-assessment {
+    padding: 1.55rem; background: white; border: 1px solid #d9e3e9;
+    border-radius: 1.1rem; box-shadow: 0 5px 16px #16375406;
+}
+.st-key-assessment {border-top: 4px solid #00786e;}
+.st-key-details h3, .st-key-assessment h3 {padding: 0; font-size: 1.32rem; letter-spacing: -.02em;}
+.score, .offer {justify-content: space-between; gap: .5rem; flex-wrap: wrap;}
+.score strong {font-size: clamp(2.35rem, 5vw, 3.55rem); line-height: 1.12; letter-spacing: -.05em;}
+.pill {display: inline-block; text-align: center; border-radius: 2rem; padding: .3rem .8rem; font-weight: 700; font-size: .9rem;}
+.Low {background: #d9f5ec; color: #00634e;}
+.Medium {background: #fff0cf; color: #804600;}
+.High {background: #ffe4e0; color: #a2271c;}
+.scale {margin: .48rem .4rem 0;}
+.track {height: .7rem; border-radius: 1rem; position: relative;
+    background: linear-gradient(to right,#199983 0 var(--cut),white var(--cut) calc(var(--cut) + 3px),
+                #edaa36 calc(var(--cut) + 3px) 60%,white 60% calc(60% + 3px),#e36254 calc(60% + 3px));}
+.pointer {position: absolute; width: .65rem; height: 1.55rem; top: 50%; transform: translate(-50%,-50%);
+    border: 2px solid white; background: #122c47; box-shadow: 0 1px 4px #132d4540; border-radius: .4rem;}
+.ticks {position: relative; height: 1.35rem; margin-top: .5rem; font-size: .82rem; color: #476072;}
+.ticks span {position: absolute; transform: translateX(-50%);}
+.ticks span:first-child {left: 0; transform: none;}
+.ticks span:last-child {right: 0; transform: none;}
+.bands > div {gap: .8rem; padding: .6rem 0; border-top: 1px solid #e6edf0; font-size: .95rem;}
+.bands .pill {min-width: 5.25rem;}
+.action {background: #f1f7f8; padding: 1rem 1.2rem; border-radius: .8rem;}
+.action h3 {font-size: 1.08rem; margin-bottom: .2rem;}
+.offer {padding-bottom: .65rem; margin-bottom: .7rem; border-bottom: 1px solid #d4e0e7;}
+.offer strong {font-size: 1.2rem; color: #006e66;}
+@media (max-width: 760px) {
+    .stMainBlockContainer {padding: 3.8rem 1rem 2rem;}
+    .st-key-details, .st-key-assessment {padding: 1.1rem;}
+    .bands > div {font-size: .87rem;}
+}
