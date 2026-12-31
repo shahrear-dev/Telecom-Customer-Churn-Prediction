@@ -2,9 +2,11 @@
 
 **Track A · Applied Data Mining & End-to-End AI Deployment**
 
+**[Open the live Churn Risk Calculator](https://telecom-churn-shahrear-farzana.streamlit.app/)** · No sign-in required. Use sample values only.
+
 The [Streamlit calculator](app.py) helps a telecom retention agent prioritize calls using a customer's contract, tenure and monthly bill. Shahrear Joy developed the ML pipeline. Farzana Easmin Anonna developed the application and integration tests.
 
-**Release status** — [PR #1](https://github.com/shahrear-dev/Telecom-Customer-Churn-Prediction/pull/1) merged the [model and inference helper](reports/ML_HANDOFF.md) into `main`. The integrated calculator passed local checks. Public deployment and signed-out verification are pending.
+[PR #1](https://github.com/shahrear-dev/Telecom-Customer-Churn-Prediction/pull/1) added the [model and inference helper](reports/ML_HANDOFF.md). [PR #2](https://github.com/shahrear-dev/Telecom-Customer-Churn-Prediction/pull/2) integrated the calculator and business memo.
 
 ## Overview and objectives
 
@@ -51,17 +53,16 @@ The trained pipeline is included in this branch. No separate model download or t
 | 4. Baseline | Fit Logistic Regression. | Five-fold validation metrics |
 | 5. Benchmark | Compare all four required algorithms. | Metrics table and winner justification |
 | 6. Tuning and serialization | Tune regularization and threshold, then evaluate and export. | Confusion matrix, ROC plot and verified local pipeline |
-| 7. Interactive UI and deployment | Build and publish the calculator. | Local checks passed. Public URL and live checks pending. |
-| 8. Executive memo | Explain costs and three historical test scenarios. | Memo included below. Public results pending. |
+| 7. Interactive UI and deployment | Build and publish the calculator. | [Public app](https://telecom-churn-shahrear-farzana.streamlit.app/) verified without signing in. |
+| 8. Executive memo | Explain costs and three historical test scenarios. | The memo below compares three live predictions with the observed outcomes. |
 
 ## Stage 7 · Run the calculator
 
-Use Python 3.12. The commands below select the application branch for peer review. After [PR #2](https://github.com/shahrear-dev/Telecom-Customer-Churn-Prediction/pull/2) merges, use `main` for deployment and omit the branch switch.
+To run the same app locally, use Python 3.12 and the default `main` branch.
 
 ```bash
 git clone https://github.com/shahrear-dev/Telecom-Customer-Churn-Prediction.git
 cd Telecom-Customer-Churn-Prediction
-git switch app-development
 python -m venv .venv
 ```
 
@@ -95,9 +96,11 @@ The [executed notebook](notebooks/Track_A.ipynb) covers stages 1–6. Logistic R
 
 Local verification on Python 3.12 and Streamlit 1.69.0 passed five ML tests and seven [application tests](tests/test_app.py) without skips. Checks cover the three cases, repeat submissions, reset, input limits, bad bills, missing and corrupt artifacts, loading and prediction failures, class order and both risk boundaries. A skipped model scenario is an incomplete run.
 
-1. Obtain Shahrear’s approval on the latest application changes before merging PR #2 into `main`. Keep both development branches.
-2. The [repository administrator](https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/trust-and-security#permissions) opens [Streamlit Community Cloud](https://share.streamlit.io/) and selects **Create app**. Choose `shahrear-dev/Telecom-Customer-Churn-Prediction`, branch `main`, entry point `app.py` and Python 3.12 in **Advanced settings**. Deploy publicly without secrets. See the [deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
-3. Open the public URL in a signed-out browser. Re-enter all three memo cases, compare the percentage, band and suggested discount, and test Reset. Record the URL, date, deployed commit and observed results in this README through a reviewed update. Do not mark the release complete until all checks pass.
+**Public deployment verified on 31 December 2026.** Streamlit Community Cloud runs `app.py` from `main` using Python 3.12.16 and [requirements.txt](requirements.txt). The tested release was [`ab69ef3`](https://github.com/shahrear-dev/Telecom-Customer-Churn-Prediction/commit/ab69ef362baa60e4ad68f4f3296b7b2e2d628e45).
+
+In a signed-out browser, all three historical cases matched the local model's probabilities, risk bands and discount recommendations. A monthly charge of 18.24 triggered a validation message and cleared the previous score. **Reset** restored the first plan and cleared the error. Scoring it again returned 61.49%.
+
+To repeat the check, open the [live calculator](https://telecom-churn-shahrear-farzana.streamlit.app/), expand **Try a historical case**, select each plan in turn and click **Predict churn**. Compare the results with the memo below.
 
 ## Stage 8 · Executive business memo
 
@@ -107,9 +110,9 @@ Start a small trial with customers in the High group. Ask what might make them l
 
 **Using the calculator.** Choose the contract, set the months of service and enter the monthly bill. Select **Predict churn**. Check the plan printed below the scale before acting. A higher percentage means that customers with similar plans were more likely to leave in the sample. It cannot tell us when someone will leave or whether an offer will change their mind.
 
-**Three historical checks.** These are real examples held out from training. The percentages below came from the local app. Public verification is pending.
+**Three historical checks.** The following cases were held out from training. The live calculator produced these estimates. The outcome column records what actually happened.
 
-| Contract | Months | Bill | Local estimate | What happened | Suggested response |
+| Contract | Months | Bill | Live estimate | Outcome | Suggested response |
 | --- | ---: | ---: | --- | --- | --- |
 | Month-to-month | 6 | 79.05 | 61.49% · High | Left | Call first. Check affordability and consider up to 10% off. |
 | One year | 22 | 100.05 | 36.53% · Medium | Stayed | Check for service issues. Review up to 5% only if justified. |
