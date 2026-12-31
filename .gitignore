@@ -33,6 +33,8 @@ dist/
 *.pkl
 *.pickle
 *.joblib
+# Only the tested three-input pipeline is distributed with the project.
+!/models/best_model.pkl
 
 # Editors and operating systems
 .vscode/
