@@ -2,11 +2,11 @@
 
 An end-to-end Telecom Customer Churn Prediction and Retention System using Machine Learning and Streamlit.
 
-**Project status** — Repository setup only. No dataset has been selected, no model has been trained, and there is no application or deployment yet.
+**Project status** — The [Track A notebook](notebooks/Track_A.ipynb) covers stages 1–6. The [model handoff](reports/ML_HANDOFF.md) contains results, setup and test cases. Stage 7 awaits the app and public URL. Stage 8 has a draft memo awaiting live checks.
 
 ## Overview and objectives
 
-This two-person academic project will explore which telecom customers are likely to leave a service. The planned application will accept customer details, estimate churn probability, display a risk category and suggest a retention discount for review.
+This two-person academic project explores which telecom customers are likely to leave a service. The planned application will accept customer details, estimate churn probability, display a risk category and suggest a retention discount for review.
 
 - Compare four classifiers using the same data split and evaluation criteria.
 - Document how the decision threshold balances missed churners and unnecessary offers.
@@ -20,53 +20,54 @@ This two-person academic project will explore which telecom customers are likely
 | [Shahrear Joy](https://github.com/shahrear-dev) | `ml-development` | Collect and clean data, perform exploratory data analysis (EDA), engineer features, train and benchmark Logistic Regression, Decision Tree, Random Forest and KNN, optimize hyperparameters and serialize the selected pipeline as `models/best_model.pkl`. |
 | [Farzana Easmin Anonna](https://github.com/anonseu) | `app-development` | Build the Streamlit interface, validate customer inputs, show probability and risk, recommend retention discounts, test the app, manage GitHub integration and deploy the reviewed release. |
 
-`main` is the integration branch and the intended default. Both teammates review each other's pull requests. Write access covers the repository. The working branches divide responsibilities by convention.
+`main` is the integration branch and the default. Both teammates review each other's pull requests. Write access covers the repository. The working branches divide responsibilities by convention.
 
 ## Dataset and project layout
 
-The dataset source, license, size, target definition and prediction window are pending. Before using data, record its source URL, version, permitted use, acquisition steps, feature definitions, missing values and churn label in the project documentation. Never publish customer identifiers or private records.
+The IBM Telco Customer Churn sample has 7,043 rows and 21 columns. The model estimates the observed churn label using contract type, tenure and monthly bill. See the [source and cleaning notes](reports/ML_HANDOFF.md#source-and-preparation). Never publish customer identifiers or private records.
 
 | Directory | Intended contents |
 | --- | --- |
 | `dataset/` | Local source and processed data, excluded from Git |
 | `notebooks/` | Reproducible analysis and model comparisons |
-| `models/` | Local model artifacts, including the planned `best_model.pkl` |
+| `models/` | [Trained pipeline](models/best_model.pkl) and ignored local training runs |
 | `app/` | Streamlit interface and inference integration |
 | `reports/` | Reviewed aggregate metrics, figures and assignment report |
 
-Each directory starts with an empty `.gitkeep`. Agree on a trusted artifact delivery method before deployment. Record the selected pipeline's checksum, dependencies, input schema and class order alongside the results.
+The trained pipeline is included in this branch. After installing the ML dependencies, run `python -m unittest discover -s tests -v` to verify the checksum and three example predictions. No separate model download or training is required.
 
 ## Eight development stages
 
 | Stage | Work | Review checkpoint |
 | --- | --- | --- |
-| 1. Problem definition | Define churn, prediction horizon and retention objective. | Agree on the target, metric and decision costs. |
-| 2. Dataset collection | Select a permitted source and document access. | Confirm provenance, privacy and data dictionary. |
-| 3. Cleaning and splitting | Check types and duplicates. Isolate a test set before fitting transformations. | Record split strategy and leakage checks. |
-| 4. Exploration | Study churn frequency, missingness and feature distributions on training data. | Review aggregate figures and class balance. |
-| 5. Feature engineering | Build a preprocessing pipeline for numeric and categorical features. | Agree on field names, types, allowed values and missing-input behavior. |
-| 6. Benchmarking | Compare Logistic Regression, Decision Tree, Random Forest and KNN on shared training folds. | Report validation precision, recall, F1 and ROC-AUC with the chosen primary metric. |
-| 7. Selection and serialization | Tune on training folds, freeze the threshold, evaluate once on the test set and serialize the full pipeline. | Verify reload parity, positive class and artifact version. |
-| 8. Application and deployment | Integrate Streamlit, test inputs, risk boundaries and discount rules, then deploy. | Review test evidence, demo instructions and deployment URL. |
+| 1. Data ingestion and hygiene | Check types, missing values and duplicates. | Cleaning audit and source fingerprint |
+| 2. Exploratory data analysis | Explore training data only. | Four charts and four actions |
+| 3. Feature engineering and split | Use an 80/20 stratified split, one-hot encoding and scaling. | Private assignment seed and fold-level preprocessing |
+| 4. Baseline | Fit Logistic Regression. | Five-fold validation metrics |
+| 5. Benchmark | Compare all four required algorithms. | Metrics table and winner justification |
+| 6. Tuning and serialization | Tune regularization and threshold, then evaluate and export. | Confusion matrix, ROC plot and verified local pipeline |
+| 7. Interactive UI and deployment | Build and publish the calculator. | Public URL and tested predictions pending |
+| 8. Executive memo | Explain costs and three historical test scenarios. | Draft in notebook, pending live checks |
 
 ## Technology stack and installation
 
-Planned tools include Python, pandas, NumPy, JupyterLab, Matplotlib, seaborn, scikit-learn, joblib, Streamlit, pytest, Git and GitHub. Use Python 3.11 as a starting point. The initial dependency list is unpinned. Record tested versions before sharing a trained pipeline.
+Planned tools include Python, pandas, NumPy, JupyterLab, Matplotlib, seaborn, scikit-learn, joblib, Streamlit, pytest, Git and GitHub. Use Python 3.12 for the ML workflow. Install the tested ML versions below. The original requirements.txt lists broader development tools. Review runtime pins before deploying.
 
 ```bash
 git clone https://github.com/shahrear-dev/Telecom-Customer-Churn-Prediction.git
 cd Telecom-Customer-Churn-Prediction
+git switch ml-development
 python -m venv .venv
 ```
 
 Activate the environment with `.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` in Bash. Then run the following commands.
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-ml.txt
 python -m pip check
 ```
 
-There is no training command or Streamlit entry point at this stage.
+Open the notebook in VS Code, choose the .venv kernel and run all cells. See the [Windows setup](reports/ML_HANDOFF.md#reproduce-in-vs-code) for exact commands. There is no Streamlit entry point yet.
 
 ## Development workflow
 
